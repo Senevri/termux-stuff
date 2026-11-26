@@ -9,3 +9,4 @@ pkg install termux-api
 pkg install tig
 pkg install uv
 pkg install vim tmux bun cargo
+npm install -g pyright
