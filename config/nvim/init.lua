@@ -6,6 +6,7 @@ vim.lsp.enable("pyright")
 
 vim.g.mapleader = " "
 vim.keymap.set("i", "ii", "<Esc>")
+vim.keymap.set("i", "jj", "<Esc>")
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
