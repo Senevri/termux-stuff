@@ -1,0 +1,7 @@
+#!/bin/bash
+# clip
+if [ $# -gt 0 ]; then
+    printf '%s' "$*" | termux-clipboard-set
+else
+    termux-clipboard-get
+fi

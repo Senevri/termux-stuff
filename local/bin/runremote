@@ -1,0 +1,5 @@
+#!/bin/bash
+# runremote
+termux-clipboard-get > "$PREFIX"/tmp/remote.sh &&
+scp "$PREFIX"/tmp/remote.sh "$1":/tmp/remote.sh &&
+ssh "$1" "sh /tmp/remote.sh" | termux-clipboard-set
