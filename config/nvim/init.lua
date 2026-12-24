@@ -132,13 +132,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         -- Inside LspAttach (after checking `client`):
-        nap("n", "<leader>ih", function()
+        nap("n", "<leader>lh", function()
             local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = buf })
             vim.lsp.inlay_hint.enable(not enabled, { bufnr = buf })
             vim.notify("Inlay hints: " .. (enabled and "OFF" or "ON"))
         end, "Toggle inlay hints")
 
-        map("n", "<leader>li", function()
+        map("n", "<leader>l*", function()
             local names = {}
             for _, c in ipairs(vim.lsp.get_clients({ bufnr = buf })) do
                 table.insert(names, c.name)
@@ -151,7 +151,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("n", "gd", vim.lsp.buf.definition, "Go to definition")
         map("n", "gr", vim.lsp.buf.references, "References")
         map("n", "gt", vim.lsp.buf.type_definition, "Type definition")
-        map("n", "gi", vim.lsp.buf.implementation, "Implementation")
+        map("n", "gI", vim.lsp.buf.implementation, "Implementation")
 
         -- Refactoring
         map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")

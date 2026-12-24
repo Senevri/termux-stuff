@@ -35,7 +35,7 @@ Leader: `Space`
 | `gd` | Normal | Go to definition |
 | `gr` | Normal | References |
 | `gt` | Normal | Type definition |
-| `gi` | Normal | Implementation |
+| `gI` | Normal | Implementation |
 | `Space rn` | Normal | Rename symbol |
 | `Space ca` | Normal | Code action |
 | `Space ws` | Normal | Workspace symbols |
@@ -43,8 +43,8 @@ Leader: `Space`
 | `Space sh` | Normal | Signature help |
 | `Ctrl-k` | Insert | Signature help |
 | `Space f` | Normal | Format buffer (if supported) |
-| `Space ih` | Normal | Toggle inlay hints *(helper)* |
-| `Space li` | Normal | List attached LSP clients *(helper)* |
+| `Space lh` | Normal | Toggle inlay hints *(helper)* |
+| `Space l*` | Normal | List attached LSP clients *(helper)* |
 
 ## Completion (Insert mode)
 | Key | Action |
