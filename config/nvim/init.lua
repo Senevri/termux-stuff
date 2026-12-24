@@ -131,6 +131,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
             })
         end
 
+        -- Inside LspAttach (after checking `client`):
+        nap("n", "<leader>ih", function()
+            local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = buf })
+            vim.lsp.inlay_hint.enable(not enabled, { bufnr = buf })
+            vim.notify("Inlay hints: " .. (enabled and "OFF" or "ON"))
+        end, "Toggle inlay hints")
+
+        map("n", "<leader>li", function()
+            local names = {}
+            for _, c in ipairs(vim.lsp.get_clients({ bufnr = buf })) do
+                table.insert(names, c.name)
+            end
+            vim.notify("LSP: " .. (#names > 0 and table.concat(names, ", ") or "none"))
+        end, "List attached LSP clients")
+
         -- Navigation
         map("n", "K", vim.lsp.buf.hover, "Hover documentation")
         map("n", "gd", vim.lsp.buf.definition, "Go to definition")
@@ -334,6 +349,20 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
+
+
+-- HELP
+
+-- Outside LspAttach: open your cheatsheet in a right split
+vim.keymap.set("n", "<leader>?", function()
+    local doc = vim.fn.stdpath("config") .. "/KEYBINDS.md"
+    if vim.fn.filereadable(doc) == 1 then
+        vim.cmd("rightbelow vsplit " .. vim.fn.fnameescape(doc))
+        vim.bo.readonly = true
+    else
+        vim.notify("Missing " .. doc, vim.log.levels.WARN)
+    end
+end, { desc = "Open keybinds cheatsheet" })
 
 -- ============================================================================
 -- End
